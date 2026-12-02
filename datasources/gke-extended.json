@@ -350,7 +350,7 @@
     },
     {
       "version": "1.33.13-gke.2480000",
-      "releaseTimestamp": "2026-11-21T06:17:36Z"
+      "releaseTimestamp": "2026-11-23T00:00:00Z"
     },
     {
       "version": "1.33.13-gke.2398001",
@@ -502,7 +502,7 @@
     },
     {
       "version": "1.32.13-gke.3169000",
-      "releaseTimestamp": "2026-11-21T06:17:36Z"
+      "releaseTimestamp": "2026-11-23T00:00:00Z"
     },
     {
       "version": "1.32.13-gke.3070001",
