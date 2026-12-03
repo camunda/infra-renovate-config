@@ -8,25 +8,39 @@ jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      datasource-generator-cli: ${{ steps.filter.outputs.datasource-generator-cli }}
+      suites: ${{ steps.filter.outputs.changes }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
         id: filter
         with:
+          # Each filter name is a .github/scripts/<suite> directory with requirements.txt and tests/.
           filters: |
             datasource-generator-cli:
             - '.github/scripts/datasource-generator-cli/**'
             - '.github/workflows/tests.yml'
-            - '.github/workflows/renovate-custom-datasources.yml'
+            - '.github/workflows/generate.yml'
             - '.tool-versions'
+            herodevs-preset:
+            - '.github/scripts/herodevs-preset/**'
+            - '.github/workflows/tests.yml'
+            - '.github/workflows/generate.yml'
+            - '.tool-versions'
+            - 'herodevs.json5'
 
-  datasource-generator-cli:
+  tests:
     needs: changes
-    if: needs.changes.outputs.datasource-generator-cli == 'true'
+    if: needs.changes.outputs.suites != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.changes.outputs.suites) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: .github/scripts/${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v7
 
@@ -36,11 +50,9 @@ jobs:
           python-version-file: .tool-versions
 
       - name: Install dependencies
-        working-directory: .github/scripts/datasource-generator-cli
         run: |
           pip install -r requirements.txt
 
       - name: Run tests
-        working-directory: .github/scripts/datasource-generator-cli
         run: |
           python -m pytest tests/ -v --tb=short

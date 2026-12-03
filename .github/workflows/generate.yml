@@ -1,5 +1,5 @@
 ---
-name: Renovate – Datasources (Custom)
+name: Generate datasources and presets
 
 on:
   schedule:
@@ -13,18 +13,21 @@ on:
         default: false
         type: boolean
 
+# Jobs push to the branch: one run per branch at a time.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   datasources:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: "datasources"
-      cancel-in-progress: false
     permissions:
       contents: write  # to push changes to the repository
       id-token: write  # mint GitHub OIDC token for Vault JWT auth
     outputs:
       publish: ${{ steps.upload.outcome == 'success' }}
+      herodevs-datasource: ${{ steps.herodevs-datasource.outcome == 'success' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -56,6 +59,8 @@ jobs:
           exportEnv: false
           secrets: |
             secret/data/products/infra/ci/common BUILDER_INT_TO_K8S_INTERNAL | GCP_CREDENTIALS;
+            secret/data/products/infra/ci/artifactory USER | ARTIFACTORY_USER;
+            secret/data/products/infra/ci/artifactory TOKEN | ARTIFACTORY_TOKEN;
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
@@ -68,6 +73,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GKE_DATASOURCE_GCP_PROJECT: camunda-internal
           GKE_DATASOURCE_GCP_LOCATION: europe-west1
+          ARTIFACTORY_USER: ${{ steps.secrets.outputs.ARTIFACTORY_USER }}
+          ARTIFACTORY_TOKEN: ${{ steps.secrets.outputs.ARTIFACTORY_TOKEN }}
         run: |
           python main.py --all --output-dir "$GITHUB_WORKSPACE/datasources" \
             --stale-report "$RUNNER_TEMP/stale-datasources.json"
@@ -77,6 +84,16 @@ jobs:
         run: |
           python -m pytest tests/test_datasource_schema.py::TestGeneratedDatasourceFiles -v \
             --datasources-dir "$GITHUB_WORKSPACE/datasources"
+
+      # Hands the validated file to the herodevs-preset job, also in dry runs.
+      - name: Upload HeroDevs datasource
+        id: herodevs-datasource
+        uses: actions/upload-artifact@v7
+        with:
+          name: herodevs-nes-spring-boot
+          path: datasources/herodevs-nes-spring-boot.json
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Check for changes
         id: changes
@@ -94,7 +111,7 @@ jobs:
             git diff --cached --stat datasources/
           fi
 
-      - name: Commit and push changes
+      - name: Commit and push datasources
         if: steps.changes.outputs.changed == 'true' && inputs.dry-run != true
         run: |
           git config user.name "github-actions[bot]"
@@ -113,7 +130,7 @@ jobs:
           mkdir -p _site/datasources
           cp datasources/*.json _site/datasources/
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         id: upload
         if: inputs.dry-run != true
         uses: actions/upload-pages-artifact@v5
@@ -147,6 +164,68 @@ jobs:
 
           exit 1
 
+  herodevs-preset:
+    needs:
+    - datasources
+    # Sync even when only the freshness check failed.
+    if: ${{ !cancelled() && needs.datasources.outputs.herodevs-datasource == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write  # to push the updated preset
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Branch tip, which includes the datasources commit of this run.
+          ref: ${{ github.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .tool-versions
+
+      - name: Download HeroDevs datasource
+        uses: actions/download-artifact@v8
+        with:
+          name: herodevs-nes-spring-boot
+          path: datasources
+
+      - name: Sync preset
+        id: sync
+        run: |
+          python .github/scripts/herodevs-preset/sync.py --preset herodevs.json5 \
+            --datasource datasources/herodevs-nes-spring-boot.json --summary "$RUNNER_TEMP/herodevs-preset.md"
+
+          if git diff --quiet herodevs.json5; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff herodevs.json5
+            cat "$RUNNER_TEMP/herodevs-preset.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # The commit lands unreviewed on the branch every consumer of the preset reads.
+      - name: Validate preset
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          pip install "pre-commit==$(awk '$1 == "pre-commit" { print $2 }' .tool-versions)"
+          # The hook only validates files named like a Renovate config.
+          mkdir -p .github/herodevs
+          cp herodevs.json5 .github/herodevs/renovate.json5
+          pre-commit run renovate-config-validator --files .github/herodevs/renovate.json5
+
+      - name: Commit and push preset
+        if: steps.sync.outputs.changed == 'true' && inputs.dry-run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          { echo "chore: update herodevs preset [skip ci]"; echo; cat "$RUNNER_TEMP/herodevs-preset.md"; } > "$RUNNER_TEMP/commit-message"
+          git add herodevs.json5
+          git commit -F "$RUNNER_TEMP/commit-message"
+          git push
+
   # Separate job: deploying right after the upload in the same job races the
   # artifact listing API, and re-running a single job uploads a duplicate artifact.
   deploy:
@@ -177,6 +256,7 @@ jobs:
     if: failure() && inputs.dry-run != true
     needs:
     - datasources
+    - herodevs-preset
     - deploy
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -196,7 +276,7 @@ jobs:
     - name: Send Slack notification
       uses: 8398a7/action-slack@77eaa4f1c608a7d68b38af4e3f739dcd8cba273e # v3
       with:
-        text: ":no_entry: Datasource update workflow failed in infra-renovate-config"
+        text: ":no_entry: Generate datasources and presets workflow failed in infra-renovate-config"
         status: failure
         channel: '#infra-alerts'
         fields: repo,action,eventName,ref,workflowRun,job

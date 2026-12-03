@@ -13,6 +13,7 @@ from functools import partial
 from pathlib import Path
 
 from sources.gke import GKEChannel, fetch_gke_regional_versions, fetch_gke_versions
+from sources.herodevs import fetch_herodevs_nes_spring_boot
 from sources.yaegi import fetch_yaegi_go_compat
 from staleness import StaleSource, apply_first_seen, check_staleness, warn_stale
 
@@ -66,6 +67,13 @@ DATASOURCE_REGISTRY = {
         "generator": fetch_yaegi_go_compat,
         "output_file": "yaegi-go-compat.json",
         "description": "Yaegi supported Go version (from go.mod directive)",
+    },
+    "herodevs-nes-spring-boot": {
+        "generator": fetch_herodevs_nes_spring_boot,
+        "output_file": "herodevs-nes-spring-boot.json",
+        "description": "HeroDevs NES Spring Boot releases and their NES groups",
+        # Longest 2026 gap between NES releases of a line: 36 days.
+        "staleness_threshold_days": 45,
     },
 }
 
