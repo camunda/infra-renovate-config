@@ -23,7 +23,8 @@ jobs:
     - name: Prepare for pre-commit
       run: |
         cp default.json5 .github/renovate.json5  # renovate-config-validator hook can only validate files that are called renovate.json5
-        git add .github/renovate.json5
+        mkdir -p .github/herodevs && cp herodevs.json5 .github/herodevs/renovate.json5
+        git add .github/renovate.json5 .github/herodevs/renovate.json5
     - uses: pre-commit/action@v3.0.1
       name: Validate default5.json
       with:

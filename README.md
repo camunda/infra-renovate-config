@@ -68,12 +68,18 @@ Create a file `.github/renovate.json5`:
 
 | Preset                                       | Purpose                                                                                       |
 | :------------------------------------------- | :-------------------------------------------------------------------------------------------- |
-| `github>camunda/infra-renovate-config:herodevs.json5` | Spring NES handling: treats HeroDevs versions (`X.Y.Z-spring-<product>-X.Y.W`) as the next patch of the matching OSS version so Renovate can transparently upgrade from OSS to NES. Use in any repo that consumes Spring artifacts from the HeroDevs Maven repository. |
+| `github>camunda/infra-renovate-config:herodevs.json5` | NES handling: treats HeroDevs versions (`X.Y.Z-<product>-X.Y.W`) as the next patch of the matching OSS version so Renovate can transparently upgrade from OSS to NES, for every group with NES releases. Use in any repo that consumes artifacts from the HeroDevs Maven repository. |
 | `github>camunda/infra-renovate-config:rebase.json5` | Sets `rebaseWhen: "conflicted"` so Renovate only rebases PRs on real merge conflicts instead of on every base-branch push, drastically cutting CI cost on high-traffic repos. Opt-in per-PR escape hatches: the `keep-updated` label keeps a PR continuously rebased, the `rebase` label triggers a one-off rebase. Adopt only on repos identified as Renovate-driven CI cost hotspots. |
 
 ### GKE versions
 
 Annotate a Terraform GKE version with `# renovate: datasource=custom.gke-<channel>` (channel release notes) or `# renovate: datasource=custom.gke-regular.europe-west1` (only versions GKE accepts in `europe-west1`).
+
+### HeroDevs NES
+
+A daily run reads the NES Spring Boot BOMs (3.x and up) from the HeroDevs Maven registry through Artifactory and publishes `custom.herodevs-nes-spring-boot`: every NES Spring Boot release (e.g. `3.5.16-spring-boot-3.5.23`) with `groups`, the groups its BOM manages at a NES version (Renovate ignores this field). Use it with `herodevs.json5` and an `allowedVersions` filter for your line.
+
+The same workflow ([`generate.yml`](.github/workflows/generate.yml)) validates and commits the `herodevs.json5` package list to `main` when it differs from the groups of each line's latest release.
 
 ## Automerge Issues
 

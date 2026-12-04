@@ -905,6 +905,11 @@
       "defaultRegistryUrlTemplate": "https://camunda.github.io/infra-renovate-config/datasources/yaegi-go-compat.json",
       "format": "json"
     },
+    // HeroDevs NES Spring Boot releases
+    "herodevs-nes-spring-boot": {
+      "defaultRegistryUrlTemplate": "https://camunda.github.io/infra-renovate-config/datasources/herodevs-nes-spring-boot.json",
+      "format": "json"
+    },
     // Python versions installable by actions/setup-python
     "setup-python": {
       "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json",
