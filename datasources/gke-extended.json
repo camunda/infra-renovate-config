@@ -237,10 +237,6 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.35.3-gke.1389000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
       "version": "1.34.13-gke.1125000",
       "releaseTimestamp": "2026-12-10T00:00:00Z"
     },
@@ -353,8 +349,8 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.34.6-gke.1307000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
+      "version": "1.33.13-gke.2873000",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.33.13-gke.2792000",
@@ -493,8 +489,8 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.33.11-gke.1013000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
+      "version": "1.32.13-gke.3589000",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.32.13-gke.3519000",
@@ -641,14 +637,6 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.32.13-gke.1318000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.32.13-gke.1258000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
       "version": "1.31.14-gke.3042000",
       "releaseTimestamp": "2026-10-27T00:00:00Z"
     },
@@ -749,14 +737,6 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.31.14-gke.1823000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.31.14-gke.1816000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
       "version": "1.30.14-gke.2866000",
       "releaseTimestamp": "2026-08-12T00:00:00Z"
     },
@@ -807,14 +787,6 @@
     {
       "version": "1.30.14-gke.2441000",
       "releaseTimestamp": "2026-06-04T00:00:00Z"
-    },
-    {
-      "version": "1.30.14-gke.2415000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.30.14-gke.2407000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
     }
   ]
 }

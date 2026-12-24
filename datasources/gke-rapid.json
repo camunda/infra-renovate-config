@@ -1,16 +1,20 @@
 {
   "releases": [
     {
+      "version": "1.38.0-gke.6567002",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
+    },
+    {
       "version": "1.38.0-gke.6318000",
-      "releaseTimestamp": "2026-12-16T00:00:00Z"
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.38.0-gke.6087000",
-      "releaseTimestamp": "2026-12-10T00:00:00Z"
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.38.0-gke.5901000",
-      "releaseTimestamp": "2026-12-08T00:00:00Z"
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.38.0-gke.5695000",
@@ -51,6 +55,10 @@
     {
       "version": "1.38.0-gke.1002000",
       "releaseTimestamp": "2026-10-14T00:00:00Z"
+    },
+    {
+      "version": "1.37.4-gke.1264002",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.37.4-gke.1117000",
@@ -135,6 +143,10 @@
     {
       "version": "1.37.0-gke.1173000",
       "releaseTimestamp": "2026-08-26T00:00:00Z"
+    },
+    {
+      "version": "1.36.8-gke.1215000",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.36.8-gke.1088000",
@@ -305,12 +317,8 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.36.0-gke.1759000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.36.0-gke.1575000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
+      "version": "1.35.12-gke.1158000",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.35.12-gke.1052000",
@@ -457,12 +465,8 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.35.3-gke.2190000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.35.3-gke.1993000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
+      "version": "1.34.13-gke.1527000",
+      "releaseTimestamp": "2026-12-22T00:00:00Z"
     },
     {
       "version": "1.34.13-gke.1419000",
@@ -605,14 +609,6 @@
       "releaseTimestamp": "2026-06-04T00:00:00Z"
     },
     {
-      "version": "1.34.7-gke.1499000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.34.7-gke.1055000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
       "version": "1.33.13-gke.1462000",
       "releaseTimestamp": "2026-08-20T00:00:00Z"
     },
@@ -667,14 +663,6 @@
     {
       "version": "1.33.12-gke.1000000",
       "releaseTimestamp": "2026-06-04T00:00:00Z"
-    },
-    {
-      "version": "1.33.11-gke.1197000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
-    },
-    {
-      "version": "1.33.11-gke.1074000",
-      "releaseTimestamp": "2026-05-27T00:00:00Z"
     }
   ]
 }
