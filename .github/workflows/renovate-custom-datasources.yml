@@ -55,12 +55,15 @@ jobs:
           jwtGithubAudience: ${{ secrets.VAULT_JWT_AUDIENCE }}
           exportEnv: false
           secrets: |
-            secret/data/products/infra/ci/common BUILDER_INT_TO_K8S_INTERNAL | GCP_CREDENTIALS;
+            secret/data/products/infra/internal/workload-identity/renovate-datasource-sa WORKLOAD_IDENTITY_PROVIDER;
+            secret/data/products/infra/internal/workload-identity/renovate-datasource-sa SERVICE_ACCOUNT;
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77  # v3.1.0
         with:
-          credentials_json: ${{ steps.secrets.outputs.GCP_CREDENTIALS }}
+          workload_identity_provider: ${{ steps.secrets.outputs.WORKLOAD_IDENTITY_PROVIDER }}
+          # Only accepts this workflow on main (infra-core workload-identity-auth.tf)
+          service_account: ${{ steps.secrets.outputs.SERVICE_ACCOUNT }}
 
       - name: Generate datasources
         working-directory: .github/scripts/datasource-generator-cli
