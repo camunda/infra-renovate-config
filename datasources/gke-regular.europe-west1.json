@@ -1,6 +1,10 @@
 {
   "releases": [
     {
+      "version": "1.37.3-gke.1303000",
+      "releaseTimestamp": "2026-12-30T14:45:18Z"
+    },
+    {
       "version": "1.37.3-gke.1094000",
       "releaseTimestamp": "2026-12-19T06:15:02Z"
     },
@@ -11,6 +15,10 @@
     {
       "version": "1.37.1-gke.1552001",
       "releaseTimestamp": "2026-12-08T06:19:08Z"
+    },
+    {
+      "version": "1.36.6-gke.1558000",
+      "releaseTimestamp": "2026-12-30T14:45:18Z"
     },
     {
       "version": "1.36.6-gke.1403000",
@@ -25,6 +33,10 @@
       "releaseTimestamp": "2026-12-08T06:19:08Z"
     },
     {
+      "version": "1.35.11-gke.1143000",
+      "releaseTimestamp": "2026-12-30T14:45:18Z"
+    },
+    {
       "version": "1.35.11-gke.1059000",
       "releaseTimestamp": "2026-12-19T06:15:02Z"
     },
@@ -35,6 +47,10 @@
     {
       "version": "1.35.10-gke.1122000",
       "releaseTimestamp": "2026-12-08T06:19:08Z"
+    },
+    {
+      "version": "1.34.13-gke.1334000",
+      "releaseTimestamp": "2026-12-30T14:45:18Z"
     },
     {
       "version": "1.34.13-gke.1260000",
